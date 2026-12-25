@@ -1,0 +1,16 @@
+<!--
+  Red virtual L2 aislada para laboratorio defensivo/ofensivo en libvirt (KVM/QEMU).
+  Sin bloque <forward>, por lo que el tráfico de 10.10.10.0/24 no sale hacia Internet ni a la LAN física.
+  Reemplaza las direcciones MAC de ejemplo por las MAC reales de tus máquinas virtuales.
+-->
+<network>
+  <name>red-ciberlab</name>
+  <bridge name='virbr1' stp='on' delay='0'/>
+  <ip address='10.10.10.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.10.10.100' end='10.10.10.200'/>
+      <host mac='52:54:00:aa:bb:01' name='kali-linux' ip='10.10.10.10'/>
+      <host mac='52:54:00:aa:bb:02' name='metasploitable2' ip='10.10.10.50'/>
+    </dhcp>
+  </ip>
+</network>

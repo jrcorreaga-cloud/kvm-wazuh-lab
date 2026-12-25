@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+siem/.env
+*.pem
+*.key
+*.crt
+config/wazuh_indexer_ssl_certs/
+
+# VM disks, ISOs and raw packet captures
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.pcap
+*.pcapng
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
